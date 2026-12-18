@@ -70,50 +70,62 @@ header:has(+ main .story) svg{width:48%}
 <script>
 const data=[
 {key:'lease',stack:'TypeScript · Next.js · React · PostgreSQL',
-ru:['Коммерческий проект','Управление складским комплексом','За три месяца разработал и запустил внутренний сайт для управления арендой складов и открытых площадок. На карте сотрудники видят свободные объекты, а в карточках ведут договоры и платежи.',
-'Руководству нужно было видеть загрузку комплекса и контролировать расчёты по аренде. Сотрудникам — быстро находить подходящее помещение, оформлять въезд и выезд, следить за состоянием объекта и распределять задачи.',
-'С заказчиком разобрал работу пяти ролей и настроил для каждой права доступа. Связал карту территории с карточками помещений, договорами и историей платежей. Добавил задачи для сотрудников и выгрузку финансовых данных в Excel. Код писал с помощью AI-агентов, сценарии каждой роли проверил вручную.',
-'Сотрудник выбирает свободное помещение на карте, указывает арендатора и срок, прикладывает договор. Финансист видит платежи и остаток по аренде. После выезда история сохраняется. Если арендатор вернётся, расчёты по новому договору начнутся отдельно.',
-'Демонстрация на основе экранов приложения. План территории и данные вымышлены.',
-['Карта','Помещения','Договор','Платежи','Задачи'],
-['Менеджер выбирает первый склад на карте комплекса.','В первом складе свободны A2 и A6. Менеджер выбирает A2.','В карточке аренды видны срок, арендатор и прикреплённый договор.','Из 7 700 TMT за январь поступило 7 200. Финансист видит остаток в 500 TMT и может выгрузить реестр в Excel.','Завхоз проверил ворота, сотрудник отдела аренды приложил договор. Осталось сверить расчёты.']],
-en:['Commercial project','Warehouse management','In three months I built and launched an internal web app for leasing warehouse units and outdoor lots. Staff check availability on a site map and manage contracts and payments for each unit.',
-'Management needed to track occupancy and rent balances across the site. Staff needed to find suitable units, handle move-ins and move-outs, monitor unit condition and assign tasks.',
-'I mapped five staff roles with the client and configured their permissions. I connected the site map to unit records, contracts and payment histories, then added task assignment and Excel exports for financial records. I used AI coding agents and manually tested each role.',
-'A staff member selects a vacant unit on the map, enters the tenant and lease dates, and attaches the contract. Finance staff can see payments and the remaining balance. When a tenant moves out, the records stay available. A new lease starts a separate payment history.',
-'Russian-language walkthrough based on application screens. The site plan and records are fictional.',
-['Site map','Units','Lease','Payments','Tasks'],
-['The manager selects Warehouse 1 on the site map.','Units A2 and A6 are available. The manager selects A2.','The lease record shows the tenant, dates and attached contract.','Of 7,700 TMT billed in January, 7,200 TMT has been paid. Finance staff can see the outstanding 500 TMT and export the register to Excel.','Facilities checked the gate and the leasing team attached the contract. Finance is reconciling the balance.']]},
+ru:["Коммерческий проект","Управление складским комплексом",
+"За три месяца я сделал для складского комплекса внутренний сайт. Теперь сотрудники видят, какие помещения и площадки свободны, а по занятым могут проверить договор и остаток к оплате.",
+"Допустим, клиенту нужен склад. Менеджер находит свободное помещение на карте, завхоз проверяет ворота, а после подписания договора финансист следит за оплатой. Руководителю нужна общая картина по всему комплексу.",
+"С заказчиком мы разобрали, кто за что отвечает. Получилось пять ролей. Для каждой я настроил доступ к данным и действиям. Код писал с помощью AI-агентов, а перед запуском сам прошёл путь каждого сотрудника.",
+"Арендатор может съехать и через неделю вернуться в то же помещение. Если учитывать платежи только по номеру склада, легко перепутать, за что он уже заплатил. Поэтому я привязал расчёты к конкретному договору. В карточке помещения по-прежнему видна вся история.",
+"Для ролика я заменил план территории и данные арендаторов на вымышленные.",
+["Карта","Помещения","Договор","Платежи","Задачи"],
+["На плане шесть складов. Посмотрим, что свободно в первом.","Красным отмечены свободные помещения. Из двух вариантов берём A2.","В карточке A2 можно проверить срок аренды и открыть сам договор.","За январь начислили 7 700 TMT, получили 7 200. Остаток в 500 TMT виден в реестре, который можно выгрузить в Excel.","Ворота проверили, договор приложили. У финансиста ещё открыта задача по сверке платежей."],
+["Кто работает с сайтом","Пять ролей","Когда арендатор возвращается"]],
+en:["Commercial project","Warehouse management",
+"I spent three months building an internal site for a warehouse operator. Staff use it to find vacant units and outdoor lots, look up tenants and check outstanding rent.",
+"When a customer asks for a unit, the leasing manager checks the map, the caretaker inspects the gate and finance tracks payments once the lease is signed. The owner needs to see occupancy and rent balances across the whole site.",
+"The client and I worked through who could see and change each record. That gave us five roles. I used AI coding agents during development, then tested the app myself in each role before launch.",
+"A tenant can move out and rent the same unit again a week later. Grouping payments by unit alone would make it hard to tell which lease a payment covered. I tied each payment to a lease and kept the full history on the unit page.",
+"The video is in Russian. I used a fictional site plan and sample records.",
+["Site map","Units","Lease","Payments","Tasks"],
+["The map shows six warehouses. We start with the first one.","Red means available. The manager picks A2 from the two vacant units.","The record for A2 includes the lease dates and a copy of the contract.","January rent comes to 7,700 TMT. Payments total 7,200 TMT, leaving 500 TMT due. Finance can export the register to Excel.","The gate inspection and contract upload are complete. Finance still needs to reconcile the payments."],
+["Who uses the site","Five staff roles","When a tenant returns"]]},
 {key:'edit',stack:'Python · SQLite',
-ru:['Открытый код · Альфа-версия','Editorial Engine','Сделал навык для AI-редактора. Он помогает убрать шаблонные обороты и проверяет, сохранился ли смысл после правки.',
-'При сокращении текста модель может перепутать цифры или превратить предположение в обещание. Беглое чтение не всегда помогает заметить подмену.',
-'Разделил редактирование и проверку. Агент предлагает новую формулировку, а Python-скрипты сравнивают числа и оговорки с исходником. При опасной правке можно вернуться к последней безопасной версии.',
-'На примере из демо число статей изменилось с 48 на 84, а слово may исчезло. Проверка отклонила правку. Версия без трёх штампов, но с исходным числом и оговоркой, прошла. Это сравнение с исходником, достоверность самого источника проверяет человек.',
-'Локальное демо на заранее написанных вариантах текста. Проверки выполнены скриптами.',
-['Черновик','Правка','Ошибки','Исправление','Итог'],
-['Сканер выделил три штампа в черновике.','Текст стал короче, но вместо 48 статей указано 84.','В отчёте видны новое число, исчезнувшее число и пропущенное may.','Возвращаем 48 и may, оставляем короткую формулировку.','Проверка пройдена. В тексте больше нет трёх отмеченных оборотов.']],
-en:['Open source · Alpha','Editorial Engine','I built a skill for AI editors that flags clichés and checks whether a rewrite preserves key details.',
-'A shorter draft can quietly change a number or turn a possibility into a promise. Both can be easy to miss when the prose reads well.',
-'I separated editing from validation. An agent suggests a rewrite and Python scripts compare numbers and qualifiers against the source. A risky change can trigger a return to the last safe version.',
-'In this example the article count changes from 48 to 84 and the word “may” disappears. The check blocks that edit and accepts a concise version preserving both details. A human still needs to verify the source itself.',
-'Local demo using handwritten revisions and actual script output.',
-['Draft','Edit','Issues','Correction','Result'],
-['The scanner flags three clichés.','The shorter version changes 48 articles to 84.','The report flags the added number, missing number and missing qualifier.','Restore 48 and “may” while keeping the concise wording.','The checks pass and all three clichés are gone.']]},
+ru:["Открытый код · Альфа-версия","Editorial Engine",
+"Я написал навык для AI-редактора, который убирает из текста штампы. А чтобы по пути «может помочь» не превратилось в «помогает», добавил отдельную проверку.",
+"«Важно отметить, что редакторы проверили 48 статей». Первые три слова я бы вычеркнул. А вот в следующей фразе «чек-лист может помочь заметить ошибки» слово «может» я бы оставил.",
+"Агент предлагает правку. Я написал на Python скрипты, которые сравнивают обе версии и показывают, какие числа или оговорки пропали, а какие появились. Если проверка не прошла, можно вернуться к предыдущей версии.",
+"Для теста я поменял 48 на 84 и убрал may. Проверка поймала обе ошибки. А вот сколько статей редакторы проверили на самом деле, по двум версиям текста узнать нельзя.",
+"Я заранее написал два варианта правки. В ролике их проверяют скрипты из проекта.",
+["Черновик","Правка","Ошибки","Исправление","Итог"],
+["В черновике три штампа. Один из них — «It is important to note».","В коротком варианте редакторы вдруг проверили 84 статьи вместо 48.","В отчёте три отметки. Исчезло 48, появилось 84, пропало may.","Возвращаю 48 и may. Без вводной фразы вполне можно обойтись.","Второй вариант прошёл проверку. Все три штампа удалось убрать."],
+["Что можно вычеркнуть","Как я проверяю правку","Что осталось проверить"]],
+en:["Open source · Alpha","Editorial Engine",
+"I built an editing skill to cut stock phrases from AI drafts. A change from “may help” to “helps” is why I added a separate check for what gets lost in a rewrite.",
+"Take “It is important to note that our editors reviewed 48 articles.” I’d cut everything before “our editors”. In the next sentence, “The checklist may help editors catch errors,” I’d keep “may”.",
+"An agent suggests a rewrite. My Python scripts compare it with the draft and flag numbers and qualifiers that appeared or disappeared. If a check fails, the editor can go back to the previous version.",
+"I swapped 48 for 84 and dropped “may” in a test edit. The scripts caught both changes. Finding out how many articles the editors actually reviewed would still take a separate source.",
+"I wrote two sample edits in advance. The video shows the scripts checking both.",
+["Draft","Edit","Issues","Correction","Result"],
+["The scanner finds three stock phrases, including “It is important to note”.","The shorter edit says the team reviewed 84 articles instead of 48.","Three flags appear. The edit drops 48, adds 84 and loses “may”.","I put back 48 and “may” and leave out the opening phrase.","The second edit passes with all three stock phrases removed."],
+["What I’d cut","Checking an edit","What the checks miss"]]},
 {key:'tutor',stack:'JavaScript · Node.js · MediaRecorder',
-ru:['Личный проект','AI-репетитор английского','Собрал для себя курс с голосовыми диалогами и журналом ошибок. Ответы на упражнения определяют, когда я снова увижу трудную тему.',
-'Я хотел отдельно тренировать правила, в которых ошибаюсь, и получать подсказку до того, как увижу правильный ответ.',
-'Связал практику с журналом ошибок и расписанием повторений. Для устной практики добавил диалог с распознаванием речи. В ролике показана письменная часть урока.',
-'После ошибки упражнение возвращается на следующий день. Если отвечать верно, интервал растёт до 3, 7, 14 и 30 дней.',
-'Практика из первого урока курса. Ответы даны в отдельной тестовой сессии.',
-['Задание','Подсказка','Повтор','Отрицание','Ответ'],
-['Нужно выбрать форму глагола для My brother.','После drink появляется вопрос о подлежащем. Ответ пока скрыт.','Выбираю drinks. Система отмечает, что понадобилась подсказка.','В следующем вопросе выбираю doesn’t для I и получаю подсказку.','Исправляю на don’t. У обоих ответов сохранена отметка о подсказке.']],
-en:['Personal project','AI English tutor','I built a course for my own English practice, with voice conversations and an error log. My answers determine when a difficult topic comes back.',
-'I wanted to practise the rules I struggle with and get a hint before seeing the correct answer.',
-'I connected practice exercises to an error log and a review schedule. I added speech recognition for conversation practice. The video shows a written exercise.',
-'After a mistake, the exercise returns the next day. Correct answers extend the interval to 3, 7, 14 and eventually 30 days.',
-'Practice from the first lesson in a separate test session.',
-['Exercise','Hint','Retry','Negation','Answer'],
-['Pick the verb form for “My brother”.','Choosing “drink” prompts a hint about the subject. The answer stays hidden.','I choose “drinks”. The tutor records that I needed a hint.','I choose “doesn’t” for “I” and get another hint.','I correct it to “don’t”. Both answers are marked as assisted.']]}
+ru:["Личный проект","AI-репетитор английского",
+"Я учу английский и сделал себе репетитора. С ним можно поговорить вслух, а на следующем занятии вернуться к ошибкам из прошлых уроков.",
+"В первом уроке есть вопрос «My brother ___ a lot of coffee». Если я выбираю drink, репетитор спрашивает, как меняется глагол, когда речь об одном человеке. Так у меня остаётся вторая попытка.",
+"Я сделал журнал ошибок. Если ошибаюсь, завтра снова получаю задание на это правило. После двух верных ответов подряд повторяю его через три дня, после трёх — через неделю.",
+"Для разговорной практики я добавил запись с микрофона. Прежде чем отправить реплику репетитору, я вижу, как он распознал речь, и могу поправить текст. Так ошибка распознавания не попадёт в диалог как моя.",
+"В ролике я прохожу письменное упражнение из первого урока.",
+["Задание","Подсказка","Повтор","Отрицание","Ответ"],
+["В пропуск нужно поставить drink, drinks или drinking.","Выбираю drink. Подсказка предлагает вспомнить, как меняется глагол после he.","Со второй попытки выбираю drinks. В результате видно, что мне понадобилась подсказка.","Теперь нужно составить отрицание с I. Пробую doesn’t.","Исправляю на don’t. Оба ответа верные, оба с подсказкой."],
+["Вторая попытка","Когда повторять","Разговорная практика"]],
+en:["Personal project","AI English tutor",
+"I built this tutor for my own English practice. I can have a conversation out loud and revisit mistakes from earlier lessons.",
+"One of the first exercises asks me to complete “My brother ___ a lot of coffee.” If I pick “drink”, the tutor nudges me to think about the verb form that goes with “he”. I get another try.",
+"I built an error log that schedules practice. If I miss a question, I get another exercise on that rule tomorrow. After two correct answers in a row the gap grows to three days, then to a week after the third.",
+"For speaking practice I added microphone input. I can read and correct the transcript before sending it to the tutor, so I can catch transcription errors before they enter the conversation.",
+"The video shows a written exercise from my first lesson. Hints are in Russian.",
+["Exercise","Hint","Retry","Negation","Answer"],
+["The choices are “drink”, “drinks” and “drinking”.","I pick “drink”. The hint asks me to think about the subject.","I get “drinks” on my second try. The tutor marks the answer as assisted.","Next I try “doesn’t” with “I”.","I change it to “don’t”. Both answers are correct, and both needed a hint."],
+["A second try","When to practise again","Speaking practice"]]}
 ]
 
 const email='<a href="mailto:alexmurze@gmail.com">alexmurze@gmail.com</a>'
@@ -128,7 +140,7 @@ function render(){
  document.documentElement.lang=l
  document.title=(item?item[l][1]+' · ':'')+name+' — '+t('AI и автоматизация','AI & automation')
  const heading=item?item[l][1]:name
- const intro=item?item[l][2]:t('Разрабатываю веб-приложения и AI-инструменты. Веду проекты от первого разговора с заказчиком до запуска.','I build web apps and AI tools, from the first client conversation through launch.')
+ const intro=item?item[l][2]:t("Для заказчика я сделал систему аренды складов. Для себя — AI-редактора и репетитора английского.","I built a leasing app for a warehouse operator. The other two projects grew out of my own writing and English practice.")
  document.querySelector('header').innerHTML=`<svg viewBox="0 0 500 300" preserveAspectRatio="none" aria-hidden="true" fill="none">
 <defs><linearGradient id="ink"><stop stop-color="#102039"/><stop offset=".55" stop-color="#507ee5"/><stop offset="1" stop-color="#bce7ff"/></linearGradient></defs>
 <g stroke="url(#ink)" stroke-width="1.1">
@@ -191,7 +203,7 @@ function render(){
  const a=item[l], next=data[(data.indexOf(item)+1)%data.length]
  main.innerHTML=`<div class="story"><figure><video controls playsinline preload="metadata" poster="${id}.png" src="${id}.mp4" aria-label="${heading}"></video><figcaption>${a[6]}</figcaption>
  <div class="steps">${a[7].map((s,i)=>`<button type="button">0:${String(4*i).padStart(2,'0')} · ${s}</button>`).join('')}</div><p id="caption" aria-live="polite"></p></figure>
- <aside>${[t('Задача','Problem'),t('Что я сделал','My role'),t('Как это работает','How it works')].map((label,i)=>`<h3>${label}</h3><p>${a[i+3]}</p>`).join('')}
+ <aside>${a[9].map((label,i)=>`<h3>${label}</h3><p>${a[i+3]}</p>`).join('')}
  ${id==='edit'?`<p><a class="link" href="https://github.com/suncudo/building-agents/tree/main/projects/editorial-engine">${t('Исходный код и тесты','Source and tests')} ↗</a></p>`:''}
  <a class="link" href="${link(next)}">${next[l][1]} →</a></aside></div>`
  const v=main.querySelector('video'),buttons=main.querySelectorAll('button')
