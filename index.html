@@ -35,16 +35,34 @@ img{display:block;width:86%;border-radius:7px;box-shadow:0 12px 36px #0e223220;t
 .lease img{width:90%}
 @media(hover:hover) and (prefers-reduced-motion:no-preference){.cover:hover img{transform:scale(1.035)}}
 .story{display:grid;grid-template-columns:58% 37%;justify-content:space-between;padding:56px 0 80px}
-video{display:block;width:100%;border-radius:12px;background:#101c32}
+.stage{width:100%;aspect-ratio:1.42;position:relative;display:grid;place-items:center;padding:0;cursor:zoom-in;background:#eff2f6;border-radius:12px;overflow:hidden}.stage img{position:absolute;top:3%;height:calc(94% - 28px);width:96%;object-fit:contain;box-shadow:none}.stage span{position:absolute;bottom:7px;right:14px;color:#254976;font-size:13px}
 aside{min-width:0}
 figure{margin:0;position:sticky;top:24px;align-self:start}
 figcaption{color:#526784;font-size:14px;margin:15px 0}
 h3{font-size:32px;margin:0 0 12px}
 .story p{margin:0 0 30px}
 button{font:inherit;font-size:14px;border:0;background:#eff3f9;color:#24436e;cursor:pointer;border-radius:8px;padding:9px 12px}
-button[aria-pressed=true]{background:#153775;color:white}
-.steps{display:flex;gap:6px;flex-wrap:wrap}
-#caption{margin-top:16px}
+
+.steps{display:flex;gap:clamp(4px,1vw,12px);margin-top:16px}
+.steps button{flex:1;max-width:135px;min-width:0;background:none;padding:0;color:#526784;font-size:clamp(10px,1.6vw,14px)}
+.steps img{width:100%;aspect-ratio:1.65;object-fit:contain;box-shadow:none;padding:4px;margin-bottom:6px;background:#f2f3f5;border:2px solid transparent}
+.steps button[aria-pressed=true]{color:#17489e;font-weight:600}
+.steps button[aria-pressed=true] img,.steps button:hover img{border-color:#3866b2}
+.story #caption{margin:18px 0 8px;color:#122139}
+figcaption{margin:0}
+body:has(dialog[open]){overflow:hidden}
+dialog{width:100%;height:100%;height:100dvh;max-width:none;max-height:none;background:#0c1627;color:white;border:0;margin:0;padding:16px}
+dialog[open]{display:grid;grid-template-rows:auto minmax(0,1fr) auto;gap:14px}
+dialog .bar{display:flex;gap:12px;align-items:center;justify-content:center}
+dialog button{background:#25354d;color:white;min-width:44px;min-height:44px}
+dialog button:hover{background:#38577e}
+dialog .bar strong{margin-right:auto;font-weight:500}
+.view{overflow:auto;display:flex}
+.view img{margin:auto;flex:none;width:100%;height:100%;object-fit:contain;cursor:zoom-in;box-shadow:none}
+.view.zoom img{height:auto;width:auto;min-width:150%;max-width:none;cursor:zoom-out}
+dialog p{margin:0;max-width:780px;font-size:clamp(14px,2vw,17px)}
+@media(max-width:420px){.steps button{font-size:10px}dialog{padding:10px}dialog .bar{gap:6px}dialog .bar strong{font-size:14px}}
+
 @media(max-width:850px){
 article,.story{grid-template-columns:100%;gap:26px;padding:40px 0}
 figure{position:static}
@@ -59,7 +77,7 @@ small{margin-bottom:12px}
 }
 
 .cover{position:relative}
-.cover::after{content:'▶   0:20';position:absolute;bottom:5%;right:4%;border-radius:24px;padding:6px 14px;background:#102039ed;color:white;font:500 14px/1.5 "Segoe UI",sans-serif;white-space:pre}
+
 header:has(+ main .story) .hero{padding:38px 0 42px}
 header:has(+ main .story) h1{font-size:clamp(36px,5vw,66px)}
 header:has(+ main .story) p{margin:18px 0;font-size:18px}
@@ -70,64 +88,72 @@ header:has(+ main .story) svg{width:48%}
 <script>
 const data=[
 {key:'lease',stack:'TypeScript · Next.js · React · PostgreSQL',
-ru:["Коммерческий проект","Управление складским комплексом",
+ru:["Коммерческий проект",
+"Управление складским комплексом",
 "За три месяца я разработал и запустил сайт для сотрудников складского комплекса. На нём они сдают в аренду помещения и открытые площадки, хранят договоры и следят за оплатой.",
 "Когда клиенту нужен склад, менеджер смотрит на карте, что свободно. Если помещение уже занято, там же можно узнать, кто его арендует и когда заканчивается договор. Руководитель видит, сколько денег поступило за месяц и кто ещё не заплатил.",
 "У менеджера, завхоза и финансиста разные задачи. Вместе с заказчиком мы определили, кто может менять договоры, вносить платежи и назначать задачи. Код я писал с помощью AI-агентов. Перед запуском вручную проверил, как сайт работает для каждой из пяти ролей.",
 "Бывает, что арендатор съезжает, а через неделю снова снимает тот же склад. Я привязал каждый платёж к договору. Так видно, за какой срок арендатор уже заплатил, даже если у него несколько договоров на одно помещение.",
-"План территории и данные в ролике вымышлены.",
-["Карта","Помещения","Договор","Платежи","Задачи"],
+"План территории и данные на снимках вымышлены.",
+["Карта","Секции","Договор","Платежи","Задачи"],
 ["На карте выбираем склад № 1.","В нём свободны два помещения. Они отмечены красным. Выбираем A2.","В карточке A2 можно открыть договор и посмотреть, до какого числа арендовано помещение.","За январь арендаторы заплатили 7 200 TMT из 7 700. В реестре видно, кто должен оставшиеся 500 TMT. Реестр можно скачать в Excel.","Завхоз уже проверил ворота, а менеджер загрузил договор. Финансист пока сверяет платежи."],
 ["Как сотрудники пользуются сайтом","Кому что доступно","Зачем хранить старые договоры"]],
-en:["Commercial project","Warehouse management",
+en:["Commercial project",
+"Warehouse management",
 "I built and launched an internal website for a warehouse operator in three months. Staff use it to rent out units and outdoor lots, keep track of leases and record payments.",
 "When a customer calls, the leasing manager can check the map for vacant units. For an occupied unit, the manager can look up the tenant and see when the lease ends. The owner can check how much rent came in this month and who still owes money.",
 "The client and I went through what each staff member needed to see and edit. I set up five roles and used AI coding agents to help build the site. Before launch, I tested the workflows and permissions for each role by hand.",
 "A tenant might move out and rent the same unit again a week later. I linked each payment to a specific lease so staff can tell which rental period it covers.",
-"The walkthrough is in Russian and uses a fictional site plan and sample records.",
+"The screenshots show a fictional site plan and sample records.",
 ["Site map","Units","Lease","Payments","Tasks"],
 ["The manager opens Warehouse 1 on the map.","Two units are available, both marked in red. The manager selects A2.","The unit record includes the lease dates and a copy of the agreement.","Tenants paid 7,200 of the 7,700 TMT due in January. The register shows who owes the remaining 500 TMT. Staff can download it as an Excel file.","The caretaker checked the gate and the manager uploaded the lease. The finance team is still checking the payments."],
 ["How the team uses the site","Who can edit what","Why keep old leases?"]]},
 {key:'edit',stack:'Python · SQLite',
-ru:["Открытый код · Альфа-версия","Editorial Engine",
+ru:["Открытый код · Альфа-версия",
+"Editorial Engine",
 "Я написал для AI-редактора правила, по которым он находит штампы и предлагает, как сократить текст. Ещё добавил проверку на случай, если при правке изменится число или потеряется важное слово.",
 "Вместо «Важно отметить, что редакторы проверили 48 статей» можно написать «Редакторы проверили 48 статей». А вот между «может помочь» и «помогает» есть разница. Во втором случае автор уже уверен в результате.",
 "После правки я сравниваю обе версии с помощью скриптов на Python. Они отмечают, где поменялись числа или пропали слова вроде «возможно». Если редактор исказил смысл, можно вернуть предыдущую версию.",
-"Для видео я подготовил два варианта одного абзаца. В первом намеренно заменил 48 на 84 и убрал may. Скрипты нашли обе ошибки. Во втором я убрал только штампы, и текст прошёл проверку. Если число было неверным уже в черновике, такая проверка не поможет.",
-"В видео показана проверка двух заранее написанных правок на английском.",
-["Черновик","Правка","Ошибки","Исправление","Итог"],
-["Редактор отметил три штампа. Например, фразу «It is important to note» можно просто убрать.","Абзац стал короче, но число статей изменилось с 48 на 84.","Пропало и слово may. Теперь вместо «может помочь» написано «помогает».","Во втором варианте я оставил и 48, и may.","Все три штампа убраны. Число статей и оговорка остались на месте."],
+"Я подготовил два варианта одного абзаца. В первом намеренно заменил 48 на 84 и убрал may. Скрипты нашли обе ошибки. Во втором я убрал только штампы, и текст прошёл проверку. Если число было неверным уже в черновике, такая проверка не поможет.",
+"Обе правки я написал заранее, чтобы проверить работу скриптов.",
+["Черновик","Ошибки","Итог"],
+["Редактор отметил три штампа. Например, фразу «It is important to note» можно просто убрать.","При сокращении текста число статей изменилось с 48 на 84, а «может помочь» превратилось в «помогает».","Все три штампа убраны. Число статей и оговорка остались на месте."],
 ["Какие слова можно убрать","Как я проверяю правки","Два варианта одного абзаца"]],
-en:["Open source · Alpha","Editorial Engine",
+en:["Open source · Alpha",
+"Editorial Engine",
 "I wrote a set of instructions for an AI editor to spot clichés and suggest cuts. I also built a check for numbers and words that can change the meaning of a sentence.",
 "I’d shorten “It is important to note that our editors reviewed 48 articles” to “Our editors reviewed 48 articles.” But I’d keep “may” in “The checklist may help editors catch errors.” Without it, the sentence makes a stronger claim.",
 "My Python scripts compare the draft with the edit. They flag changes to numbers and words like “may” or “might.” If the rewrite changes the meaning, I can restore the earlier version.",
-"For the video, I changed 48 to 84 and dropped “may” from one version. The scripts caught both edits. A second version with just the clichés removed passed. I’d still need to check the original records to know how many articles the editors actually reviewed.",
-"I wrote both sample edits in advance. The video shows the scripts checking them.",
-["Draft","Edit","Issues","Correction","Result"],
-["The editor flags three stock phrases. The first cut is “It is important to note.”","The shorter paragraph now says 84 articles instead of 48.","“May help” has also become “helps.” The new sentence sounds more certain.","The second version keeps both 48 and “may.”","This version passes. All three clichés are gone, and the count and qualifier are intact."],
+"In one version I changed 48 to 84 and dropped “may” from one version. The scripts caught both edits. A second version with just the clichés removed passed. I’d still need to check the original records to know how many articles the editors actually reviewed.",
+"I wrote both edits in advance to test the scripts.",
+["Draft","Errors","Result"],
+["The editor flags three stock phrases. The first cut is “It is important to note.”","The shorter draft changes 48 articles to 84 and “may help” to “helps.”","This version passes. All three clichés are gone, and the count and qualifier are intact."],
 ["What I’d cut","How I check a rewrite","Two edits of the same paragraph"]]},
 {key:'tutor',stack:'JavaScript · Node.js · MediaRecorder',
-ru:["Личный проект","AI-репетитор английского",
+ru:["Личный проект",
+"AI-репетитор английского",
 "Сделал для себя приложение для изучения английского. В нём можно разговаривать с AI-репетитором, выполнять упражнения и повторять темы, в которых чаще всего ошибаешься.",
 "В первом уроке нужно вставить пропущенное слово в предложение «My brother ___ a lot of coffee». Если я выбираю drink, репетитор напоминает, что вместо my brother можно сказать he, и предлагает попробовать ещё раз.",
 "Приложение запоминает мои ошибки. Если сегодня я забыл окончание -s, завтра получу ещё одно задание на это правило. Если отвечу правильно два раза подряд, повторю его через три дня.",
 "Я отвечаю в микрофон и перед отправкой вижу свою фразу на экране. Если приложение расслышало что-то не так, я могу исправить текст. Иначе мы с репетитором будем разбирать ошибку, которой я не делал.",
-"В ролике я решаю два задания из первого урока.",
-["Задание","Подсказка","Повтор","Отрицание","Ответ"],
-["Нужно выбрать форму глагола в предложении «My brother ___ a lot of coffee».","Выбираю drink. Вместо готового ответа получаю подсказку про he.","Пробую ещё раз. Теперь верно — My brother drinks.","Во втором задании нужно сказать «Я не смотрю телевизор по утрам». Я выбираю doesn’t.","С I нужно использовать don’t. В обоих заданиях видно, что я ответил с подсказкой."],
+"Диалог и результаты занятий приведены для примера.",
+["Урок","Диалог","Прогресс"],
+["Я выбрал drink вместо drinks. Репетитор даёт подсказку и предлагает попробовать ещё раз.","Договариваемся о встрече на английском. Можно прослушать ответ репетитора, напечатать свою реплику или ответить голосом.","В журнале я вижу свою ошибку, правильный вариант и дату следующего повторения."],
 ["Подсказки в упражнениях","Что повторить завтра","Разговор с репетитором"]],
-en:["Personal project","AI English tutor",
+en:["Personal project",
+"AI English tutor",
 "I built this app to practise English. I can talk to an AI tutor, do exercises and spend more time on the grammar I keep getting wrong.",
 "One of the first exercises asks me to finish “My brother ___ a lot of coffee.” When I pick “drink,” the tutor reminds me that I could replace “my brother” with “he” and lets me try again.",
 "I added an error log so I don’t have to decide what to review each day. If I forget the final -s today, I get another exercise on that rule tomorrow. After two correct answers in a row, the next one comes three days later.",
 "I speak into the microphone and read the transcript before I send it. If the app misheard a word, I can fix it so the tutor doesn’t correct a mistake I never made.",
-"The video shows two exercises from my first lesson. The hints are in Russian.",
-["Exercise","Hint","Retry","Negation","Answer"],
-["Which is correct, “My brother drink” or “My brother drinks”?","I pick “drink” and get a hint about “he.”","I try again and get it right with “My brother drinks.”","In the second exercise I pick “doesn’t” to go with “I.”","I change it to “don’t.” Both answers are marked as correct with a hint."],
+"The conversation and progress records are sample data.",
+["Exercise","Dialogue","Progress"],
+["I picked “drink” instead of “drinks”. The tutor gives me a hint and another try.","We’re arranging a time and place to meet. I can listen to the tutor and reply by voice or text.","The log shows my mistake, the correction and when I should practise again."],
 ["Hints and second tries","What to review tomorrow","Talking to the tutor"]]}
 ]
 
+const screens={lease:['map','units','contract','payments','tasks'],edit:['draft','errors','result'],tutor:['lesson','chat','progress']}
+const screenPath=(key,i=0)=>'screens/'+key+'-'+screens[key][i]+'.png'
 const email='<a href="mailto:alexmurze@gmail.com">alexmurze@gmail.com</a>'
 const git='<a href="https://github.com/suncudo">GitHub ↗</a>'
 const main=document.querySelector('main')
@@ -198,26 +224,52 @@ function render(){
  <h1>${heading}</h1><p>${intro}</p><div class="row">${item?item.stack:email+' '+git}</div></div>`
  document.querySelector('footer').innerHTML=`<div>${email} <a href="Aleksandr-Mirzoyan.html">${t('Интерактивные примеры','Interactive examples · RU')}</a> ${git}</div>`
  if(!item){
- main.innerHTML=data.map((x,i)=>`<article><div><small>0${i+1} &nbsp; / &nbsp; ${x[l][0]}</small><h2>${x[l][1]}</h2><p>${x[l][2]}</p><div class="stack">${x.stack}</div><a class="link" href="${link(x)}">${t('О проекте и видео','Case study & video')} · 0:20 →</a></div><a class="cover ${x.key}" href="${link(x)}"><img src="${x.key}.png" alt="${x[l][1]}"></a></article>`).join('')
+ main.innerHTML=data.map((x,i)=>`<article><div><small>0${i+1} &nbsp; / &nbsp; ${x[l][0]}</small><h2>${x[l][1]}</h2><p>${x[l][2]}</p><div class="stack">${x.stack}</div><a class="link" href="${link(x)}">${t('О проекте','View project')} →</a></div><a class="cover ${x.key}" href="${link(x)}"><img src="${screenPath(x.key)}" alt="${x[l][1]}"></a></article>`).join('')
  }else{
  const a=item[l], next=data[(data.indexOf(item)+1)%data.length]
- main.innerHTML=`<div class="story"><figure><video controls playsinline preload="metadata" poster="${id}.png" src="${id}.mp4" aria-label="${heading}"></video><figcaption>${a[6]}</figcaption>
- <div class="steps">${a[7].map((s,i)=>`<button type="button">0:${String(4*i).padStart(2,'0')} · ${s}</button>`).join('')}</div><p id="caption" aria-live="polite"></p></figure>
+ main.innerHTML=`<div class="story"><figure>
+ <button class="stage" type="button"><img alt=""><span>${t('Увеличить','Enlarge')} ↗</span></button>
+ <div class="steps">${a[7].map((label,i)=>`<button type="button"><img src="${screenPath(id,i)}" alt="">${label}</button>`).join('')}</div>
+ <p id="caption" aria-live="polite"></p><figcaption>${a[6]}</figcaption></figure>
+ <dialog aria-label="${heading}">
+ <div class="bar"><strong></strong><button class="scale"></button><button class="close" aria-label="${t('Закрыть','Close')}">✕</button></div>
+ <div class="view"><img alt=""></div>
+ <div class="bar"><button class="prev" aria-label="${t('Назад','Previous')}">←</button><p aria-live="polite"></p><button class="next" aria-label="${t('Далее','Next')}">→</button></div></dialog>
  <aside>${a[9].map((label,i)=>`<h3>${label}</h3><p>${a[i+3]}</p>`).join('')}
  ${id==='edit'?`<p><a class="link" href="https://github.com/suncudo/building-agents/tree/main/projects/editorial-engine">${t('Исходный код и тесты','Source and tests')} ↗</a></p>`:''}
  <a class="link" href="${link(next)}">${next[l][1]} →</a></aside></div>`
- const v=main.querySelector('video'),buttons=main.querySelectorAll('button')
- let current=-1
- function update(){
- const i=Math.min(4,Math.floor(v.currentTime/4))
- if(i===current)return
- current=i
- buttons.forEach((b,j)=>b.setAttribute('aria-pressed',i===j))
- main.querySelector('#caption').textContent=a[8][i]
+ const stage=main.querySelector('.stage'), buttons=main.querySelectorAll('.steps button')
+ const modal=main.querySelector('dialog'), view=modal.querySelector('.view')
+ let current=0
+ function zoom(on){
+   view.classList.toggle('zoom',on)
+   view.scrollTo(0,0)
+   modal.querySelector('.scale').textContent=on?t('Уместить','Fit'):t('Крупнее','Zoom in')
  }
- buttons.forEach((b,j)=>b.onclick=()=>{v.currentTime=j*4;update();v.play().catch(()=>{})})
- v.ontimeupdate=update
- update()
+ function show(i){
+   current=(i+buttons.length)%buttons.length
+   buttons.forEach((b,j)=>b.setAttribute('aria-pressed',current===j))
+   for(const image of [stage.querySelector('img'),view.querySelector('img')]){
+     image.src=screenPath(id,current)
+     image.alt=heading+' · '+a[7][current]
+   }
+   modal.querySelector('strong').textContent=(current+1)+' / '+buttons.length+' · '+a[7][current]
+   main.querySelector('#caption').textContent=modal.querySelector('p').textContent=a[8][current]
+   zoom(false)
+ }
+ buttons.forEach((b,i)=>b.onclick=()=>show(i))
+ stage.onclick=()=>{zoom(false);modal.showModal()}
+ modal.querySelector('.close').onclick=()=>modal.close()
+ modal.querySelector('.prev').onclick=()=>show(current-1)
+ modal.querySelector('.next').onclick=()=>show(current+1)
+ modal.querySelector('.scale').onclick=view.onclick=()=>zoom(!view.classList.contains('zoom'))
+ modal.onkeydown=e=>{
+   if(e.key==='ArrowLeft'||e.key==='ArrowRight'){
+     e.preventDefault()
+     show(current+(e.key==='ArrowLeft'?-1:1))
+   }
+ }
+ show(0)
  }
  scrollTo(0,0)
 }
