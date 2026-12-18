@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="ru">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Александр Мирзоян — AI и автоматизация</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;color:#122139;font:17px/1.55 "Segoe UI",Arial,sans-serif}
+a{color:inherit;text-underline-offset:5px;text-decoration-thickness:1px}
+a:hover{color:#3566bd}
+header,footer{background:#102039;color:white;position:relative;overflow:hidden}
+header a:hover,footer a:hover{color:#bfdaff}
+.wrap,nav,footer div{width:min(1120px,89%);margin:auto;position:relative}
+nav,footer div,.row{display:flex;align-items:center;gap:24px;flex-wrap:wrap}
+nav,footer div{padding:23px 0;font-size:15px}
+nav{border-bottom:1px solid #ffffff30}
+nav a{text-decoration:none}
+nav a:first-child,footer a:first-child{margin-right:auto}
+header svg{position:absolute;width:62%;right:-8%;bottom:-3%;pointer-events:none}
+h1,h2,h3{font:normal clamp(42px,6.4vw,86px)/1.04 Georgia,serif;letter-spacing:-.05em;margin:0;text-wrap:balance}
+.hero{padding:76px 0 88px}
+.hero p{max-width:570px;color:#d7e3f9;font-size:clamp(17px,1.6vw,21px);margin:24px 0 34px;text-wrap:pretty}
+small{display:block;color:#2a56a7;font:600 12px/1.6 "Segoe UI",sans-serif;text-transform:uppercase;letter-spacing:.12em;margin-bottom:20px}
+header small{color:#acccff}
+.row{font-size:16px}
+
+article{display:grid;grid-template-columns:40% 55%;justify-content:space-between;align-items:center;padding:68px 0;border-bottom:1px solid #d3dae3}
+h2{font-size:clamp(36px,4vw,56px)}
+article p,.story p{color:#42536a;text-wrap:pretty}
+.stack{font-size:14px;color:#526784;margin:18px 0 26px}
+.link{color:#1753b4;font-weight:500}
+.cover{display:grid;place-items:center;overflow:hidden;aspect-ratio:1.55;background:#dce6f4;border-radius:18px}
+.edit{background:#f3ebe0}.tutor{background:#d6eae5}
+img{display:block;width:86%;border-radius:7px;box-shadow:0 12px 36px #0e223220;transition:transform .35s}
+.lease img{width:90%}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){.cover:hover img{transform:scale(1.035)}}
+.story{display:grid;grid-template-columns:58% 37%;justify-content:space-between;padding:56px 0 80px}
+video{display:block;width:100%;border-radius:12px;background:#101c32}
+aside{min-width:0}
+figure{margin:0;position:sticky;top:24px;align-self:start}
+figcaption{color:#526784;font-size:14px;margin:15px 0}
+h3{font-size:32px;margin:0 0 12px}
+.story p{margin:0 0 30px}
+button{font:inherit;font-size:14px;border:0;background:#eff3f9;color:#24436e;cursor:pointer;border-radius:8px;padding:9px 12px}
+button[aria-pressed=true]{background:#153775;color:white}
+.steps{display:flex;gap:6px;flex-wrap:wrap}
+#caption{margin-top:16px}
+@media(max-width:850px){
+article,.story{grid-template-columns:100%;gap:26px;padding:40px 0}
+figure{position:static}
+.cover{grid-row:1}
+header svg{opacity:.45;width:88%;right:-30%}
+.hero{padding:50px 0}
+.hero p{max-width:90%}
+nav,footer div,.row{gap:14px;font-size:14px}
+h1{font-size:clamp(37px,9vw,68px)}
+small{margin-bottom:12px}
+.stack{margin:12px 0}
+}
+
+.cover{position:relative}
+.cover::after{content:'▶   0:20';position:absolute;bottom:5%;right:4%;border-radius:24px;padding:6px 14px;background:#102039ed;color:white;font:500 14px/1.5 "Segoe UI",sans-serif;white-space:pre}
+header:has(+ main .story) .hero{padding:38px 0 42px}
+header:has(+ main .story) h1{font-size:clamp(36px,5vw,66px)}
+header:has(+ main .story) p{margin:18px 0;font-size:18px}
+header:has(+ main .story) svg{width:48%}
+@media(max-width:1000px){header:has(+ main .story) svg{opacity:.25}}
+</style>
+<header></header><main class="wrap"></main><footer></footer>
+<script>
+const data=[
+{key:'lease',stack:'TypeScript · Next.js · React · PostgreSQL',
+ru:['Коммерческий проект','Управление складским комплексом','За три месяца разработал и запустил внутренний сайт для управления арендой складов и открытых площадок. На карте сотрудники видят свободные объекты, а в карточках ведут договоры и платежи.',
+'Руководству нужно было видеть загрузку комплекса и контролировать расчёты по аренде. Сотрудникам — быстро находить подходящее помещение, оформлять въезд и выезд, следить за состоянием объекта и распределять задачи.',
+'С заказчиком разобрал работу пяти ролей и настроил для каждой права доступа. Связал карту территории с карточками помещений, договорами и историей платежей. Добавил задачи для сотрудников и выгрузку финансовых данных в Excel. Код писал с помощью AI-агентов, сценарии каждой роли проверил вручную.',
+'Сотрудник выбирает свободное помещение на карте, указывает арендатора и срок, прикладывает договор. Финансист видит платежи и остаток по аренде. После выезда история сохраняется. Если арендатор вернётся, расчёты по новому договору начнутся отдельно.',
+'Демонстрация на основе экранов приложения. План территории и данные вымышлены.',
+['Карта','Помещения','Договор','Платежи','Задачи'],
+['Менеджер выбирает первый склад на карте комплекса.','В первом складе свободны A2 и A6. Менеджер выбирает A2.','В карточке аренды видны срок, арендатор и прикреплённый договор.','Из 7 700 TMT за январь поступило 7 200. Финансист видит остаток в 500 TMT и может выгрузить реестр в Excel.','Завхоз проверил ворота, сотрудник отдела аренды приложил договор. Осталось сверить расчёты.']],
+en:['Commercial project','Warehouse management','In three months I built and launched an internal web app for leasing warehouse units and outdoor lots. Staff check availability on a site map and manage contracts and payments for each unit.',
+'Management needed to track occupancy and rent balances across the site. Staff needed to find suitable units, handle move-ins and move-outs, monitor unit condition and assign tasks.',
+'I mapped five staff roles with the client and configured their permissions. I connected the site map to unit records, contracts and payment histories, then added task assignment and Excel exports for financial records. I used AI coding agents and manually tested each role.',
+'A staff member selects a vacant unit on the map, enters the tenant and lease dates, and attaches the contract. Finance staff can see payments and the remaining balance. When a tenant moves out, the records stay available. A new lease starts a separate payment history.',
+'Russian-language walkthrough based on application screens. The site plan and records are fictional.',
+['Site map','Units','Lease','Payments','Tasks'],
+['The manager selects Warehouse 1 on the site map.','Units A2 and A6 are available. The manager selects A2.','The lease record shows the tenant, dates and attached contract.','Of 7,700 TMT billed in January, 7,200 TMT has been paid. Finance staff can see the outstanding 500 TMT and export the register to Excel.','Facilities checked the gate and the leasing team attached the contract. Finance is reconciling the balance.']]},
+{key:'edit',stack:'Python · SQLite',
+ru:['Открытый код · Альфа-версия','Editorial Engine','Сделал навык для AI-редактора. Он помогает убрать шаблонные обороты и проверяет, сохранился ли смысл после правки.',
+'При сокращении текста модель может перепутать цифры или превратить предположение в обещание. Беглое чтение не всегда помогает заметить подмену.',
+'Разделил редактирование и проверку. Агент предлагает новую формулировку, а Python-скрипты сравнивают числа и оговорки с исходником. При опасной правке можно вернуться к последней безопасной версии.',
+'На примере из демо число статей изменилось с 48 на 84, а слово may исчезло. Проверка отклонила правку. Версия без трёх штампов, но с исходным числом и оговоркой, прошла. Это сравнение с исходником, достоверность самого источника проверяет человек.',
+'Локальное демо на заранее написанных вариантах текста. Проверки выполнены скриптами.',
+['Черновик','Правка','Ошибки','Исправление','Итог'],
+['Сканер выделил три штампа в черновике.','Текст стал короче, но вместо 48 статей указано 84.','В отчёте видны новое число, исчезнувшее число и пропущенное may.','Возвращаем 48 и may, оставляем короткую формулировку.','Проверка пройдена. В тексте больше нет трёх отмеченных оборотов.']],
+en:['Open source · Alpha','Editorial Engine','I built a skill for AI editors that flags clichés and checks whether a rewrite preserves key details.',
+'A shorter draft can quietly change a number or turn a possibility into a promise. Both can be easy to miss when the prose reads well.',
+'I separated editing from validation. An agent suggests a rewrite and Python scripts compare numbers and qualifiers against the source. A risky change can trigger a return to the last safe version.',
+'In this example the article count changes from 48 to 84 and the word “may” disappears. The check blocks that edit and accepts a concise version preserving both details. A human still needs to verify the source itself.',
+'Local demo using handwritten revisions and actual script output.',
+['Draft','Edit','Issues','Correction','Result'],
+['The scanner flags three clichés.','The shorter version changes 48 articles to 84.','The report flags the added number, missing number and missing qualifier.','Restore 48 and “may” while keeping the concise wording.','The checks pass and all three clichés are gone.']]},
+{key:'tutor',stack:'JavaScript · Node.js · MediaRecorder',
+ru:['Личный проект','AI-репетитор английского','Собрал для себя курс с голосовыми диалогами и журналом ошибок. Ответы на упражнения определяют, когда я снова увижу трудную тему.',
+'Я хотел отдельно тренировать правила, в которых ошибаюсь, и получать подсказку до того, как увижу правильный ответ.',
+'Связал практику с журналом ошибок и расписанием повторений. Для устной практики добавил диалог с распознаванием речи. В ролике показана письменная часть урока.',
+'После ошибки упражнение возвращается на следующий день. Если отвечать верно, интервал растёт до 3, 7, 14 и 30 дней.',
+'Практика из первого урока курса. Ответы даны в отдельной тестовой сессии.',
+['Задание','Подсказка','Повтор','Отрицание','Ответ'],
+['Нужно выбрать форму глагола для My brother.','После drink появляется вопрос о подлежащем. Ответ пока скрыт.','Выбираю drinks. Система отмечает, что понадобилась подсказка.','В следующем вопросе выбираю doesn’t для I и получаю подсказку.','Исправляю на don’t. У обоих ответов сохранена отметка о подсказке.']],
+en:['Personal project','AI English tutor','I built a course for my own English practice, with voice conversations and an error log. My answers determine when a difficult topic comes back.',
+'I wanted to practise the rules I struggle with and get a hint before seeing the correct answer.',
+'I connected practice exercises to an error log and a review schedule. I added speech recognition for conversation practice. The video shows a written exercise.',
+'After a mistake, the exercise returns the next day. Correct answers extend the interval to 3, 7, 14 and eventually 30 days.',
+'Practice from the first lesson in a separate test session.',
+['Exercise','Hint','Retry','Negation','Answer'],
+['Pick the verb form for “My brother”.','Choosing “drink” prompts a hint about the subject. The answer stays hidden.','I choose “drinks”. The tutor records that I needed a hint.','I choose “doesn’t” for “I” and get another hint.','I correct it to “don’t”. Both answers are marked as assisted.']]}
+]
+
+const email='<a href="mailto:alexmurze@gmail.com">alexmurze@gmail.com</a>'
+const git='<a href="https://github.com/suncudo">GitHub ↗</a>'
+const main=document.querySelector('main')
+function render(){
+ const [lang,id]=location.hash.slice(1).split('/')
+ const en=lang==='en', l=en?'en':'ru', t=(ru,eng)=>en?eng:ru
+ const item=data.find(x=>x.key===id), name=t('Александр Мирзоян','Aleksandr Mirzoyan')
+ const link=x=>'#'+l+'/'+x.key
+ const home='#'+l
+ document.documentElement.lang=l
+ document.title=(item?item[l][1]+' · ':'')+name+' — '+t('AI и автоматизация','AI & automation')
+ const heading=item?item[l][1]:name
+ const intro=item?item[l][2]:t('Разрабатываю веб-приложения и AI-инструменты. Веду проекты от первого разговора с заказчиком до запуска.','I build web apps and AI tools, from the first client conversation through launch.')
+ document.querySelector('header').innerHTML=`<svg viewBox="0 0 500 300" preserveAspectRatio="none" aria-hidden="true" fill="none">
+<defs><linearGradient id="ink"><stop stop-color="#102039"/><stop offset=".55" stop-color="#507ee5"/><stop offset="1" stop-color="#bce7ff"/></linearGradient></defs>
+<g stroke="url(#ink)" stroke-width="1.1">
+<path d="M0 246 C195 325 262 -122 515 94"/>
+<path d="M0 248 C195 322 262 -115 515 98"/>
+<path d="M0 250 C195 319 262 -108 515 102"/>
+<path d="M0 252 C195 316 262 -101 515 106"/>
+<path d="M0 254 C195 313 262 -94 515 110"/>
+<path d="M0 256 C195 310 262 -87 515 114"/>
+<path d="M0 258 C195 307 262 -80 515 118"/>
+<path d="M0 260 C195 304 262 -73 515 122"/>
+<path d="M0 262 C195 301 262 -66 515 126"/>
+<path d="M0 264 C195 298 262 -59 515 130"/>
+<path d="M0 266 C195 295 262 -52 515 134"/>
+<path d="M0 268 C195 292 262 -45 515 138"/>
+<path d="M0 270 C195 289 262 -38 515 142"/>
+<path d="M0 272 C195 286 262 -31 515 146"/>
+<path d="M0 274 C195 283 262 -24 515 150"/>
+<path d="M0 276 C195 280 262 -17 515 154"/>
+<path d="M0 278 C195 277 262 -10 515 158"/>
+<path d="M0 280 C195 274 262 -3 515 162"/>
+<path d="M0 282 C195 271 262 4 515 166"/>
+<path d="M0 284 C195 268 262 11 515 170"/>
+<path d="M0 286 C195 265 262 18 515 174"/>
+<path d="M0 288 C195 262 262 25 515 178"/>
+<path d="M0 290 C195 259 262 32 515 182"/>
+<path d="M0 292 C195 256 262 39 515 186"/>
+<path d="M0 294 C195 253 262 46 515 190"/>
+<path d="M0 296 C195 250 262 53 515 194"/>
+<path d="M0 298 C195 247 262 60 515 198"/>
+<path d="M0 300 C195 244 262 67 515 202"/>
+<path d="M0 302 C195 241 262 74 515 206"/>
+<path d="M0 304 C195 238 262 81 515 210"/>
+<path d="M0 306 C195 235 262 88 515 214"/>
+<path d="M0 308 C195 232 262 95 515 218"/>
+<path d="M0 310 C195 229 262 102 515 222"/>
+<path d="M0 312 C195 226 262 109 515 226"/>
+<path d="M0 314 C195 223 262 116 515 230"/>
+<path d="M0 316 C195 220 262 123 515 234"/>
+<path d="M0 318 C195 217 262 130 515 238"/>
+<path d="M0 320 C195 214 262 137 515 242"/>
+<path d="M0 322 C195 211 262 144 515 246"/>
+<path d="M0 324 C195 208 262 151 515 250"/>
+<path d="M0 326 C195 205 262 158 515 254"/>
+<path d="M0 328 C195 202 262 165 515 258"/>
+<path d="M0 330 C195 199 262 172 515 262"/>
+<path d="M0 332 C195 196 262 179 515 266"/>
+<path d="M0 334 C195 193 262 186 515 270"/>
+<path d="M0 336 C195 190 262 193 515 274"/>
+<path d="M0 338 C195 187 262 200 515 278"/>
+<path d="M0 340 C195 184 262 207 515 282"/>
+</g></svg>
+ <nav><a href="${home}">${item?'← '+t('Все проекты','All projects'):'AM'}</a><a href="Aleksandr-Mirzoyan.pdf">PDF · RU</a><a href="#${en?'ru':'en'}${item?'/'+id:''}">${en?'Русский':'English'}</a></nav>
+ <div class="wrap hero"><small>${item?item[l][0]:t('Портфолио &nbsp; / &nbsp; AI и автоматизация','Portfolio &nbsp; / &nbsp; AI & automation')}</small>
+ <h1>${heading}</h1><p>${intro}</p><div class="row">${item?item.stack:email+' '+git}</div></div>`
+ document.querySelector('footer').innerHTML=`<div>${email} <a href="Aleksandr-Mirzoyan.html">${t('Интерактивные примеры','Interactive examples · RU')}</a> ${git}</div>`
+ if(!item){
+ main.innerHTML=data.map((x,i)=>`<article><div><small>0${i+1} &nbsp; / &nbsp; ${x[l][0]}</small><h2>${x[l][1]}</h2><p>${x[l][2]}</p><div class="stack">${x.stack}</div><a class="link" href="${link(x)}">${t('Разбор и видео','Case study & video')} · 0:20 →</a></div><a class="cover ${x.key}" href="${link(x)}"><img src="${x.key}.png" alt="${x[l][1]}"></a></article>`).join('')
+ }else{
+ const a=item[l], next=data[(data.indexOf(item)+1)%data.length]
+ main.innerHTML=`<div class="story"><figure><video controls playsinline preload="metadata" poster="${id}.png" src="${id}.mp4" aria-label="${heading}"></video><figcaption>${a[6]}</figcaption>
+ <div class="steps">${a[7].map((s,i)=>`<button type="button">0:${String(4*i).padStart(2,'0')} · ${s}</button>`).join('')}</div><p id="caption" aria-live="polite"></p></figure>
+ <aside>${[t('Задача','Problem'),t('Что я сделал','My role'),t('Как это работает','How it works')].map((label,i)=>`<h3>${label}</h3><p>${a[i+3]}</p>`).join('')}
+ ${id==='edit'?`<p><a class="link" href="https://github.com/suncudo/building-agents/tree/main/projects/editorial-engine">${t('Исходный код и тесты','Source and tests')} ↗</a></p>`:''}
+ <a class="link" href="${link(next)}">${next[l][1]} →</a></aside></div>`
+ const v=main.querySelector('video'),buttons=main.querySelectorAll('button')
+ let current=-1
+ function update(){
+ const i=Math.min(4,Math.floor(v.currentTime/4))
+ if(i===current)return
+ current=i
+ buttons.forEach((b,j)=>b.setAttribute('aria-pressed',i===j))
+ main.querySelector('#caption').textContent=a[8][i]
+ }
+ buttons.forEach((b,j)=>b.onclick=()=>{v.currentTime=j*4;update();v.play().catch(()=>{})})
+ v.ontimeupdate=update
+ update()
+ }
+ scrollTo(0,0)
+}
+window.onhashchange=render
+render()
+</script></html>

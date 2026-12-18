@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="ru">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Александр Мирзоян — AI-автоматизация и разработка</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f9f9f7;color:#172436;font:17px/1.5 "Segoe UI",Arial,sans-serif}
+header{background:#102039;color:#fff;position:relative;isolation:isolate;overflow:hidden}
+header svg{position:absolute;right:-5%;bottom:0;width:56%;height:100%;z-index:-1}
+main,.hero,footer{width:min(1120px,89%);margin:auto}
+.hero{padding:40px 0 44px}
+.tag,small{font:600 12px/1.4 "Segoe UI",Arial,sans-serif;letter-spacing:.105em;text-transform:uppercase}
+.tag{color:#a9c9ff}
+h1,h2,p{margin:0}
+h1{font:normal clamp(45px,5.4vw,78px)/1.08 Georgia,serif;letter-spacing:-.055em;margin:18px 0}
+.hero p{max-width:600px;color:#e1e8f3;font-size:19px}
+a{color:inherit;text-decoration-thickness:1px;text-underline-offset:4px}
+address{font:normal 16px "Segoe UI",Arial,sans-serif;display:flex;gap:24px;flex-wrap:wrap;margin-top:24px}
+a:hover{color:#6498f4}
+section{display:grid;grid-template-columns:minmax(0,1.21fr) minmax(0,1fr);align-items:center;gap:6%;padding:38px 0;border-bottom:1px solid #cdd3d8}
+small{color:#27559b}
+h2{font:normal 37px/1.15 Georgia,serif;letter-spacing:-.04em;margin:9px 0 13px}
+p{color:#354357}
+p+p{margin-top:9px}
+.stack{font-size:14px;color:#51647d;margin-top:16px}
+.stack a{font-weight:600;color:#174891}
+figure{margin:0;background:#e9eef5;border-radius:16px;padding:23px 26px;min-width:0}
+figcaption{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:14px;color:#384f6a;margin-bottom:18px}
+figcaption b{font-weight:600}
+figcaption span{font-size:12px}
+.tabs{display:flex;gap:4px;margin-top:18px;flex-wrap:wrap}
+button{background:transparent;border:1px solid #8994a66b;color:#213751;font:600 14px "Segoe UI",Arial,sans-serif;padding:8px 13px;border-radius:30px;cursor:pointer}
+button:hover{border-color:#18263b}
+button[aria-pressed=true]{background:#1c365a;color:#fff;border-color:#1c365a}
+button:focus-visible,a:focus-visible{outline:3px solid #5289de;outline-offset:3px}
+.example{font-size:15px;line-height:1.45}
+.dates{display:flex;justify-content:space-between;font-size:13px;font-variant-numeric:tabular-nums}
+.periods{display:grid;grid-template-columns:1.15fr .4fr 1fr;margin:7px 0 14px}
+.periods b{background:#224983;color:white;padding:10px 0;text-align:center;border-radius:5px;font-size:13px;font-weight:600}
+.periods i{background:repeating-linear-gradient(125deg,transparent 0 4px,#b4c0d0 4px 5px);margin:0 4px}
+.overlap .periods{grid-template-columns:1fr .15fr 1fr}
+.overlap .periods i{background:#dc654c;margin:0}
+#edit{background:#f0ede5}
+blockquote{font:22px/1.35 Georgia,serif;margin:0 0 14px;letter-spacing:-.015em}
+mark{background:#ffdc91;color:inherit}
+del{color:#a13a2c}
+ins{color:#116346;text-decoration:none;background:#cee9dc}
+#lesson{background:#e4efe9}
+.steps{display:flex;gap:5px;align-items:center;margin:12px 0}
+.steps span{flex:1;border-top:3px solid #acccc0;text-align:center;padding-top:4px;color:#396354;font-size:14px}
+.steps .on{border-color:#12634a;color:#0d523b;font-weight:700}
+footer{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;padding:24px 0 34px;font-size:14px;color:#46586c}
+@media screen and (max-width:830px){
+section{grid-template-columns:1fr;gap:22px;padding:28px 0}
+header svg{opacity:.26;width:90%}
+.hero{padding:30px 0}
+.hero p{font-size:17px}
+address{gap:12px;font-size:15px}
+h2{font-size:32px}
+figure{padding:20px}
+figcaption{flex-wrap:wrap}
+body{font-size:16px}
+button{font-size:13px;padding:9px 11px}
+}
+@page{size:A4;margin:0}
+@media print{
+*{print-color-adjust:exact;-webkit-print-color-adjust:exact}
+body{font-size:14px;line-height:1.43;background:white}
+.hero,main,footer{width:90%}
+.hero{padding:24px 0}
+h1{font-size:48px;margin:12px 0}
+.hero p{font-size:15px;max-width:485px}
+header svg{width:46%}
+address{font-size:14px;margin-top:15px}
+section{gap:4%;padding:19px 0;break-inside:avoid;grid-template-columns:1.2fr 1fr}
+h2{font-size:27px;margin:6px 0 9px}
+small,.tag{font-size:10px}
+.stack,footer{font-size:12px}
+.stack{margin-top:10px}
+figure{padding:17px;border-radius:11px}
+figcaption{margin-bottom:14px;font-size:12px}
+figcaption span{font-size:10px}
+blockquote{font-size:18px}
+.example,.dates,.periods b,.steps span{font-size:12px}
+.tabs{display:none}
+footer{padding:18px 0}
+}
+</style>
+<header>
+<svg viewBox="0 0 500 300" preserveAspectRatio="none" aria-hidden="true" fill="none">
+<defs><linearGradient id="ink"><stop stop-color="#102039"/><stop offset=".55" stop-color="#507ee5"/><stop offset="1" stop-color="#bce7ff"/></linearGradient></defs>
+<g stroke="url(#ink)" stroke-width="1.1">
+<path d="M0 246 C195 325 262 -122 515 94"/>
+<path d="M0 248 C195 322 262 -115 515 98"/>
+<path d="M0 250 C195 319 262 -108 515 102"/>
+<path d="M0 252 C195 316 262 -101 515 106"/>
+<path d="M0 254 C195 313 262 -94 515 110"/>
+<path d="M0 256 C195 310 262 -87 515 114"/>
+<path d="M0 258 C195 307 262 -80 515 118"/>
+<path d="M0 260 C195 304 262 -73 515 122"/>
+<path d="M0 262 C195 301 262 -66 515 126"/>
+<path d="M0 264 C195 298 262 -59 515 130"/>
+<path d="M0 266 C195 295 262 -52 515 134"/>
+<path d="M0 268 C195 292 262 -45 515 138"/>
+<path d="M0 270 C195 289 262 -38 515 142"/>
+<path d="M0 272 C195 286 262 -31 515 146"/>
+<path d="M0 274 C195 283 262 -24 515 150"/>
+<path d="M0 276 C195 280 262 -17 515 154"/>
+<path d="M0 278 C195 277 262 -10 515 158"/>
+<path d="M0 280 C195 274 262 -3 515 162"/>
+<path d="M0 282 C195 271 262 4 515 166"/>
+<path d="M0 284 C195 268 262 11 515 170"/>
+<path d="M0 286 C195 265 262 18 515 174"/>
+<path d="M0 288 C195 262 262 25 515 178"/>
+<path d="M0 290 C195 259 262 32 515 182"/>
+<path d="M0 292 C195 256 262 39 515 186"/>
+<path d="M0 294 C195 253 262 46 515 190"/>
+<path d="M0 296 C195 250 262 53 515 194"/>
+<path d="M0 298 C195 247 262 60 515 198"/>
+<path d="M0 300 C195 244 262 67 515 202"/>
+<path d="M0 302 C195 241 262 74 515 206"/>
+<path d="M0 304 C195 238 262 81 515 210"/>
+<path d="M0 306 C195 235 262 88 515 214"/>
+<path d="M0 308 C195 232 262 95 515 218"/>
+<path d="M0 310 C195 229 262 102 515 222"/>
+<path d="M0 312 C195 226 262 109 515 226"/>
+<path d="M0 314 C195 223 262 116 515 230"/>
+<path d="M0 316 C195 220 262 123 515 234"/>
+<path d="M0 318 C195 217 262 130 515 238"/>
+<path d="M0 320 C195 214 262 137 515 242"/>
+<path d="M0 322 C195 211 262 144 515 246"/>
+<path d="M0 324 C195 208 262 151 515 250"/>
+<path d="M0 326 C195 205 262 158 515 254"/>
+<path d="M0 328 C195 202 262 165 515 258"/>
+<path d="M0 330 C195 199 262 172 515 262"/>
+<path d="M0 332 C195 196 262 179 515 266"/>
+<path d="M0 334 C195 193 262 186 515 270"/>
+<path d="M0 336 C195 190 262 193 515 274"/>
+<path d="M0 338 C195 187 262 200 515 278"/>
+<path d="M0 340 C195 184 262 207 515 282"/>
+</g></svg>
+<div class="hero">
+<div class="tag">Портфолио &nbsp; / &nbsp; AI-автоматизация и разработка</div>
+<h1>Александр Мирзоян</h1>
+<p>Создаю приложения и AI-агентов для повседневных задач команды. Веду проекты от обсуждения требований до запуска.</p>
+<address><a href="mailto:alexmurze@gmail.com">alexmurze@gmail.com</a><a href="https://github.com/suncudo">github.com/suncudo</a></address>
+</div>
+</header>
+<main>
+<section>
+<div><small>01 &nbsp; / &nbsp; Коммерческий проект</small>
+<h2>Управление складским комплексом</h2>
+<p>Руководству нужно было видеть, какие помещения и открытые площадки заняты, кто их арендует и сколько осталось заплатить.</p>
+<p>За три месяца разработал и запустил внутренний сайт для пяти ролей. Сотрудники находят свободные объекты на карте, оформляют аренду, ведут платежи и назначают задачи.</p>
+<div class="stack">TypeScript · Next.js · React · PostgreSQL</div></div>
+<figure id="lease">
+<figcaption><b>Склад А-12</b><span>Условные данные</span></figcaption>
+<div aria-live="polite">
+<div class="dates"><span>1–12 апреля</span><span id="date">18–30 апреля</span></div>
+<div class="periods"><b>Первая аренда</b><i></i><b>Повторный въезд</b></div>
+<p class="example" id="rent">Между договорами пять свободных дней. Платёж за первый период остаётся в его истории.</p>
+</div>
+<div class="tabs"><button aria-pressed="true">Без пересечения</button><button aria-pressed="false">Ошибка в дате</button></div>
+</figure>
+</section>
+<section>
+<div><small>02 &nbsp; / &nbsp; Открытый код · Альфа-версия</small>
+<h2>Editorial Engine</h2>
+<p>Разработал навык для AI-редактора. Агент разбирает черновик и предлагает правку. Скрипты отмечают штампы, повторы и изменения в числах и оговорках.</p>
+<p>Если при сокращении текста меняется число или пропадает важная оговорка, движок может вернуть последнюю безопасную версию.</p>
+<div class="stack">Python · SQLite &nbsp; / &nbsp; <a href="https://github.com/suncudo/building-agents/tree/main/projects/editorial-engine">Исходный код и тесты ↗</a></div></div>
+<figure id="edit">
+<figcaption><b>Проверка правки</b><span>Пример на английском</span></figcaption>
+<div aria-live="polite">
+<blockquote lang="en" id="quote">Our editors reviewed <mark>84</mark> articles. The checklist <mark>helps</mark> editors catch errors.</blockquote>
+<p class="example" id="review">Правка отклонена. В исходнике было 48 статей. Исчезло «may» — возможный эффект стал утверждением.</p>
+</div>
+<div class="tabs"><button aria-pressed="false">Исходник</button><button aria-pressed="true">Ошибка</button><button aria-pressed="false">Итог</button></div>
+</figure>
+</section>
+<section>
+<div><small>03 &nbsp; / &nbsp; Личный проект</small>
+<h2>AI-репетитор английского</h2>
+<p>Для собственных занятий собрал приложение с уроками, голосовым диалогом и журналом ошибок.</p>
+<p>Настроил интервальные повторения. После ошибки упражнение возвращается на следующий день. Верные ответы увеличивают интервал до 30 дней.</p>
+<div class="stack">JavaScript · Node.js · Распознавание речи</div></div>
+<figure id="lesson">
+<figcaption><b>Повторение грамматики</b><span>Пример упражнения</span></figcaption>
+<blockquote lang="en">She <del>go</del> <ins>goes</ins> to work by bus.</blockquote>
+<div class="steps" aria-label="Интервалы в днях"><span>1</span><span class="on">3</span><span>7</span><span>14</span><span>30</span></div>
+<p class="example" id="due" aria-live="polite">Два верных ответа подряд. Следующее повторение через 3 дня.</p>
+<div class="tabs"><button aria-pressed="false">Ошибка</button><button aria-pressed="true">2 верных</button><button aria-pressed="false">4 верных</button></div>
+</figure>
+</section>
+</main>
+<footer><span>Открыт к удалённой работе и проектам</span><a href="mailto:alexmurze@gmail.com">alexmurze@gmail.com</a></footer>
+<script>
+const el = id => document.getElementById(id);
+function tabs(id, show) {
+  const buttons = el(id).querySelectorAll('button');
+  buttons.forEach((button,i) => button.onclick = () => {
+    buttons.forEach(other => other.setAttribute('aria-pressed',other===button));
+    show(i);
+  });
+}
+const rent = el('rent').textContent;
+tabs('lease', i => {
+  el('lease').classList.toggle('overlap', i===1);
+  el('date').textContent = i ? '12–30 апреля' : '18–30 апреля';
+  el('rent').textContent = i ? 'День выезда входит в срок аренды. 12 апреля уже занято. Новый период можно начать с 13 апреля.' : rent;
+});
+const edits = [
+  ['<mark>It is important to note</mark> that our editors reviewed 48 articles. The checklist may help editors catch errors.', 'Вводная фраза задерживает основную мысль. Можно начать сразу с результата.'],
+  [el('quote').innerHTML,el('review').textContent],
+  ['Our editors reviewed <ins>48</ins> articles. The checklist <ins>may help</ins> editors catch errors.', 'Вводная фраза удалена. Число и оговорка сохранены. Проверка пройдена.']
+];
+tabs('edit', i => {
+  el('quote').innerHTML = edits[i][0];
+  el('review').textContent = edits[i][1];
+});
+tabs('lesson', i => {
+  document.querySelectorAll('.steps span').forEach((s,n) => s.classList.toggle('on', n===[0,1,3][i]));
+  el('due').textContent = ['Ответ неверный. Упражнение вернётся завтра.', 'Два верных ответа подряд. Следующее повторение через 3 дня.', 'Четыре верных ответа подряд. Следующее повторение через 14 дней.'][i];
+});
+</script>
+</html>
