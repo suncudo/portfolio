@@ -143,7 +143,7 @@ footer{padding:18px 0}
 <div class="hero">
 <div class="tag">Портфолио &nbsp; / &nbsp; AI-автоматизация и разработка</div>
 <h1>Александр Мирзоян</h1>
-<p>Для заказчика я сделал систему аренды складов. Для себя — AI-редактора и репетитора английского.</p>
+<p>Для заказчика я разработал сайт для аренды складов. Для себя сделал редактор текстов и репетитора английского.</p>
 <address><a href="mailto:alexmurze@gmail.com">alexmurze@gmail.com</a><a href="https://github.com/suncudo">github.com/suncudo</a></address>
 </div>
 </header>
@@ -151,24 +151,24 @@ footer{padding:18px 0}
 <section>
 <div><small>01 &nbsp; / &nbsp; Коммерческий проект</small>
 <h2>Управление складским комплексом</h2>
-<p>За три месяца я запустил внутренний сайт. Сотрудники находят свободные помещения на карте, оформляют аренду и следят за оплатой.</p>
-<p>Мы с заказчиком разобрали обязанности сотрудников. Я настроил доступ для пяти ролей и вручную проверил каждую.</p>
+<p>За три месяца я разработал и запустил внутренний сайт. Сотрудники находят на карте свободные помещения, оформляют договоры и ведут учёт платежей.</p>
+<p>Вместе с заказчиком мы определили, кто может менять договоры, вносить платежи и назначать задачи. Я настроил права доступа для пяти ролей.</p>
 <div class="stack">TypeScript · Next.js · React · PostgreSQL</div></div>
 <figure id="lease">
 <figcaption><b>Склад А-12</b><span>Условные данные</span></figcaption>
 <div aria-live="polite">
 <div class="dates"><span>1–12 апреля</span><span id="date">18–30 апреля</span></div>
 <div class="periods"><b>Первая аренда</b><i></i><b>Повторный въезд</b></div>
-<p class="example" id="rent">С 13 по 17 апреля склад пустовал. Платёж за первые 12 дней остался на старом договоре.</p>
+<p class="example" id="rent">С 13 по 17 апреля склад был свободен. В истории видно, сколько арендатор заплатил по первому договору.</p>
 </div>
-<div class="tabs"><button aria-pressed="true">Без пересечения</button><button aria-pressed="false">Ошибка в дате</button></div>
+<div class="tabs"><button aria-pressed="true">Верные даты</button><button aria-pressed="false">Ошибка в дате</button></div>
 </figure>
 </section>
 <section>
 <div><small>02 &nbsp; / &nbsp; Открытый код · Альфа-версия</small>
 <h2>Editorial Engine</h2>
-<p>Я написал навык для AI-редактора. Он убирает штампы вроде «важно отметить». А что, если заодно пропадёт слово «может»?</p>
-<p>Мои скрипты сравнивают правку с черновиком и отмечают, где изменились числа или пропали оговорки.</p>
+<p>Я написал для AI-редактора правила, по которым он находит штампы и предлагает, как сократить текст.</p>
+<p>Чтобы при правке «может помочь» не превратилось в «помогает», я добавил проверку. Скрипты сравнивают текст с черновиком и отмечают, где поменялись числа или пропали важные слова.</p>
 <div class="stack">Python · SQLite &nbsp; / &nbsp; <a href="https://github.com/suncudo/building-agents/tree/main/projects/editorial-engine">Исходный код и тесты ↗</a></div></div>
 <figure id="edit">
 <figcaption><b>Проверка правки</b><span>Пример на английском</span></figcaption>
@@ -182,19 +182,19 @@ footer{padding:18px 0}
 <section>
 <div><small>03 &nbsp; / &nbsp; Личный проект</small>
 <h2>AI-репетитор английского</h2>
-<p>С репетитором я тренирую разговорный английский и разбираю ошибки из прошлых уроков.</p>
-<p>Ошибся — повторяю правило завтра. Дважды ответил верно — через три дня.</p>
+<p>Сделал для себя приложение для изучения английского. В нём можно разговаривать с AI-репетитором, выполнять упражнения и разбирать ошибки.</p>
+<p>Если сегодня я забыл окончание -s, завтра получу ещё одно задание на это правило.</p>
 <div class="stack">JavaScript · Node.js · Распознавание речи</div></div>
 <figure id="lesson">
 <figcaption><b>Повторение грамматики</b><span>Пример упражнения</span></figcaption>
 <blockquote lang="en">She <del>go</del> <ins>goes</ins> to work by bus.</blockquote>
 <div class="steps" aria-label="Интервалы в днях"><span>1</span><span class="on">3</span><span>7</span><span>14</span><span>30</span></div>
-<p class="example" id="due" aria-live="polite">Два верных ответа подряд. Следующее повторение через 3 дня.</p>
+<p class="example" id="due" aria-live="polite">Я дважды подряд ответил правильно. Повторю это правило через три дня.</p>
 <div class="tabs"><button aria-pressed="false">Ошибка</button><button aria-pressed="true">2 верных</button><button aria-pressed="false">4 верных</button></div>
 </figure>
 </section>
 </main>
-<footer><span>Открыт к удалённой работе и проектам</span><a href="mailto:alexmurze@gmail.com">alexmurze@gmail.com</a></footer>
+<footer><span>Ищу удалённую работу</span><a href="mailto:alexmurze@gmail.com">alexmurze@gmail.com</a></footer>
 <script>
 const el = id => document.getElementById(id);
 function tabs(id, show) {
@@ -208,12 +208,12 @@ const rent = el('rent').textContent;
 tabs('lease', i => {
   el('lease').classList.toggle('overlap', i===1);
   el('date').textContent = i ? '12–30 апреля' : '18–30 апреля';
-  el('rent').textContent = i ? 'День выезда входит в срок аренды. 12 апреля уже занято. Новый период можно начать с 13 апреля.' : rent;
+  el('rent').textContent = i ? '12 апреля склад ещё занят. Следующая аренда может начаться 13 апреля.' : rent;
 });
 const edits = [
-  ['<mark>It is important to note</mark> that our editors reviewed 48 articles. The checklist may help editors catch errors.', 'Первые шесть слов можно убрать. Сразу начнём с того, что сделали редакторы.'],
+  ['<mark>It is important to note</mark> that our editors reviewed 48 articles. The checklist may help editors catch errors.', 'Фразу «It is important to note that» можно убрать. Смысл останется тем же.'],
   [el('quote').innerHTML,el('review').textContent],
-  ['Our editors reviewed <ins>48</ins> articles. The checklist <ins>may help</ins> editors catch errors.', 'Убрали вводную фразу, вернули 48 и may. Теперь правка проходит проверку.']
+  ['Our editors reviewed <ins>48</ins> articles. The checklist <ins>may help</ins> editors catch errors.', 'Вернули число 48 и слово may. Теперь текст короче, а смысл тот же.']
 ];
 tabs('edit', i => {
   el('quote').innerHTML = edits[i][0];
@@ -221,7 +221,7 @@ tabs('edit', i => {
 });
 tabs('lesson', i => {
   document.querySelectorAll('.steps span').forEach((s,n) => s.classList.toggle('on', n===[0,1,3][i]));
-  el('due').textContent = ['Ответ неверный. Упражнение вернётся завтра.', 'Два верных ответа подряд. Следующее повторение через 3 дня.', 'Четыре верных ответа подряд. Следующее повторение через 14 дней.'][i];
+  el('due').textContent = ['После she нужно goes. Завтра я ещё раз потренируюсь на этом правиле.', 'Я дважды подряд ответил правильно. Повторю это правило через три дня.', 'Четыре раза подряд ответил правильно. Вернусь к этому правилу через две недели.'][i];
 });
 </script>
 </html>

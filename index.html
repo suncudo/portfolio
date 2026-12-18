@@ -71,61 +71,61 @@ header:has(+ main .story) svg{width:48%}
 const data=[
 {key:'lease',stack:'TypeScript · Next.js · React · PostgreSQL',
 ru:["Коммерческий проект","Управление складским комплексом",
-"За три месяца я сделал для складского комплекса внутренний сайт. Теперь сотрудники видят, какие помещения и площадки свободны, а по занятым могут проверить договор и остаток к оплате.",
-"Допустим, клиенту нужен склад. Менеджер находит свободное помещение на карте, завхоз проверяет ворота, а после подписания договора финансист следит за оплатой. Руководителю нужна общая картина по всему комплексу.",
-"С заказчиком мы разобрали, кто за что отвечает. Получилось пять ролей. Для каждой я настроил доступ к данным и действиям. Код писал с помощью AI-агентов, а перед запуском сам прошёл путь каждого сотрудника.",
-"Арендатор может съехать и через неделю вернуться в то же помещение. Если учитывать платежи только по номеру склада, легко перепутать, за что он уже заплатил. Поэтому я привязал расчёты к конкретному договору. В карточке помещения по-прежнему видна вся история.",
-"Для ролика я заменил план территории и данные арендаторов на вымышленные.",
+"За три месяца я разработал и запустил сайт для сотрудников складского комплекса. На нём они сдают в аренду помещения и открытые площадки, хранят договоры и следят за оплатой.",
+"Когда клиенту нужен склад, менеджер смотрит на карте, что свободно. Если помещение уже занято, там же можно узнать, кто его арендует и когда заканчивается договор. Руководитель видит, сколько денег поступило за месяц и кто ещё не заплатил.",
+"У менеджера, завхоза и финансиста разные задачи. Вместе с заказчиком мы определили, кто может менять договоры, вносить платежи и назначать задачи. Код я писал с помощью AI-агентов. Перед запуском вручную проверил, как сайт работает для каждой из пяти ролей.",
+"Бывает, что арендатор съезжает, а через неделю снова снимает тот же склад. Я привязал каждый платёж к договору. Так видно, за какой срок арендатор уже заплатил, даже если у него несколько договоров на одно помещение.",
+"План территории и данные в ролике вымышлены.",
 ["Карта","Помещения","Договор","Платежи","Задачи"],
-["На плане шесть складов. Посмотрим, что свободно в первом.","Красным отмечены свободные помещения. Из двух вариантов берём A2.","В карточке A2 можно проверить срок аренды и открыть сам договор.","За январь начислили 7 700 TMT, получили 7 200. Остаток в 500 TMT виден в реестре, который можно выгрузить в Excel.","Ворота проверили, договор приложили. У финансиста ещё открыта задача по сверке платежей."],
-["Кто работает с сайтом","Пять ролей","Когда арендатор возвращается"]],
+["На карте выбираем склад № 1.","В нём свободны два помещения. Они отмечены красным. Выбираем A2.","В карточке A2 можно открыть договор и посмотреть, до какого числа арендовано помещение.","За январь арендаторы заплатили 7 200 TMT из 7 700. В реестре видно, кто должен оставшиеся 500 TMT. Реестр можно скачать в Excel.","Завхоз уже проверил ворота, а менеджер загрузил договор. Финансист пока сверяет платежи."],
+["Как сотрудники пользуются сайтом","Кому что доступно","Зачем хранить старые договоры"]],
 en:["Commercial project","Warehouse management",
-"I spent three months building an internal site for a warehouse operator. Staff use it to find vacant units and outdoor lots, look up tenants and check outstanding rent.",
-"When a customer asks for a unit, the leasing manager checks the map, the caretaker inspects the gate and finance tracks payments once the lease is signed. The owner needs to see occupancy and rent balances across the whole site.",
-"The client and I worked through who could see and change each record. That gave us five roles. I used AI coding agents during development, then tested the app myself in each role before launch.",
-"A tenant can move out and rent the same unit again a week later. Grouping payments by unit alone would make it hard to tell which lease a payment covered. I tied each payment to a lease and kept the full history on the unit page.",
-"The video is in Russian. I used a fictional site plan and sample records.",
+"I built and launched an internal website for a warehouse operator in three months. Staff use it to rent out units and outdoor lots, keep track of leases and record payments.",
+"When a customer calls, the leasing manager can check the map for vacant units. For an occupied unit, the manager can look up the tenant and see when the lease ends. The owner can check how much rent came in this month and who still owes money.",
+"The client and I went through what each staff member needed to see and edit. I set up five roles and used AI coding agents to help build the site. Before launch, I tested the workflows and permissions for each role by hand.",
+"A tenant might move out and rent the same unit again a week later. I linked each payment to a specific lease so staff can tell which rental period it covers.",
+"The walkthrough is in Russian and uses a fictional site plan and sample records.",
 ["Site map","Units","Lease","Payments","Tasks"],
-["The map shows six warehouses. We start with the first one.","Red means available. The manager picks A2 from the two vacant units.","The record for A2 includes the lease dates and a copy of the contract.","January rent comes to 7,700 TMT. Payments total 7,200 TMT, leaving 500 TMT due. Finance can export the register to Excel.","The gate inspection and contract upload are complete. Finance still needs to reconcile the payments."],
-["Who uses the site","Five staff roles","When a tenant returns"]]},
+["The manager opens Warehouse 1 on the map.","Two units are available, both marked in red. The manager selects A2.","The unit record includes the lease dates and a copy of the agreement.","Tenants paid 7,200 of the 7,700 TMT due in January. The register shows who owes the remaining 500 TMT. Staff can download it as an Excel file.","The caretaker checked the gate and the manager uploaded the lease. The finance team is still checking the payments."],
+["How the team uses the site","Who can edit what","Why keep old leases?"]]},
 {key:'edit',stack:'Python · SQLite',
 ru:["Открытый код · Альфа-версия","Editorial Engine",
-"Я написал навык для AI-редактора, который убирает из текста штампы. А чтобы по пути «может помочь» не превратилось в «помогает», добавил отдельную проверку.",
-"«Важно отметить, что редакторы проверили 48 статей». Первые три слова я бы вычеркнул. А вот в следующей фразе «чек-лист может помочь заметить ошибки» слово «может» я бы оставил.",
-"Агент предлагает правку. Я написал на Python скрипты, которые сравнивают обе версии и показывают, какие числа или оговорки пропали, а какие появились. Если проверка не прошла, можно вернуться к предыдущей версии.",
-"Для теста я поменял 48 на 84 и убрал may. Проверка поймала обе ошибки. А вот сколько статей редакторы проверили на самом деле, по двум версиям текста узнать нельзя.",
-"Я заранее написал два варианта правки. В ролике их проверяют скрипты из проекта.",
+"Я написал для AI-редактора правила, по которым он находит штампы и предлагает, как сократить текст. Ещё добавил проверку на случай, если при правке изменится число или потеряется важное слово.",
+"Вместо «Важно отметить, что редакторы проверили 48 статей» можно написать «Редакторы проверили 48 статей». А вот между «может помочь» и «помогает» есть разница. Во втором случае автор уже уверен в результате.",
+"После правки я сравниваю обе версии с помощью скриптов на Python. Они отмечают, где поменялись числа или пропали слова вроде «возможно». Если редактор исказил смысл, можно вернуть предыдущую версию.",
+"Для видео я подготовил два варианта одного абзаца. В первом намеренно заменил 48 на 84 и убрал may. Скрипты нашли обе ошибки. Во втором я убрал только штампы, и текст прошёл проверку. Если число было неверным уже в черновике, такая проверка не поможет.",
+"В видео показана проверка двух заранее написанных правок на английском.",
 ["Черновик","Правка","Ошибки","Исправление","Итог"],
-["В черновике три штампа. Один из них — «It is important to note».","В коротком варианте редакторы вдруг проверили 84 статьи вместо 48.","В отчёте три отметки. Исчезло 48, появилось 84, пропало may.","Возвращаю 48 и may. Без вводной фразы вполне можно обойтись.","Второй вариант прошёл проверку. Все три штампа удалось убрать."],
-["Что можно вычеркнуть","Как я проверяю правку","Что осталось проверить"]],
+["Редактор отметил три штампа. Например, фразу «It is important to note» можно просто убрать.","Абзац стал короче, но число статей изменилось с 48 на 84.","Пропало и слово may. Теперь вместо «может помочь» написано «помогает».","Во втором варианте я оставил и 48, и may.","Все три штампа убраны. Число статей и оговорка остались на месте."],
+["Какие слова можно убрать","Как я проверяю правки","Два варианта одного абзаца"]],
 en:["Open source · Alpha","Editorial Engine",
-"I built an editing skill to cut stock phrases from AI drafts. A change from “may help” to “helps” is why I added a separate check for what gets lost in a rewrite.",
-"Take “It is important to note that our editors reviewed 48 articles.” I’d cut everything before “our editors”. In the next sentence, “The checklist may help editors catch errors,” I’d keep “may”.",
-"An agent suggests a rewrite. My Python scripts compare it with the draft and flag numbers and qualifiers that appeared or disappeared. If a check fails, the editor can go back to the previous version.",
-"I swapped 48 for 84 and dropped “may” in a test edit. The scripts caught both changes. Finding out how many articles the editors actually reviewed would still take a separate source.",
-"I wrote two sample edits in advance. The video shows the scripts checking both.",
+"I wrote a set of instructions for an AI editor to spot clichés and suggest cuts. I also built a check for numbers and words that can change the meaning of a sentence.",
+"I’d shorten “It is important to note that our editors reviewed 48 articles” to “Our editors reviewed 48 articles.” But I’d keep “may” in “The checklist may help editors catch errors.” Without it, the sentence makes a stronger claim.",
+"My Python scripts compare the draft with the edit. They flag changes to numbers and words like “may” or “might.” If the rewrite changes the meaning, I can restore the earlier version.",
+"For the video, I changed 48 to 84 and dropped “may” from one version. The scripts caught both edits. A second version with just the clichés removed passed. I’d still need to check the original records to know how many articles the editors actually reviewed.",
+"I wrote both sample edits in advance. The video shows the scripts checking them.",
 ["Draft","Edit","Issues","Correction","Result"],
-["The scanner finds three stock phrases, including “It is important to note”.","The shorter edit says the team reviewed 84 articles instead of 48.","Three flags appear. The edit drops 48, adds 84 and loses “may”.","I put back 48 and “may” and leave out the opening phrase.","The second edit passes with all three stock phrases removed."],
-["What I’d cut","Checking an edit","What the checks miss"]]},
+["The editor flags three stock phrases. The first cut is “It is important to note.”","The shorter paragraph now says 84 articles instead of 48.","“May help” has also become “helps.” The new sentence sounds more certain.","The second version keeps both 48 and “may.”","This version passes. All three clichés are gone, and the count and qualifier are intact."],
+["What I’d cut","How I check a rewrite","Two edits of the same paragraph"]]},
 {key:'tutor',stack:'JavaScript · Node.js · MediaRecorder',
 ru:["Личный проект","AI-репетитор английского",
-"Я учу английский и сделал себе репетитора. С ним можно поговорить вслух, а на следующем занятии вернуться к ошибкам из прошлых уроков.",
-"В первом уроке есть вопрос «My brother ___ a lot of coffee». Если я выбираю drink, репетитор спрашивает, как меняется глагол, когда речь об одном человеке. Так у меня остаётся вторая попытка.",
-"Я сделал журнал ошибок. Если ошибаюсь, завтра снова получаю задание на это правило. После двух верных ответов подряд повторяю его через три дня, после трёх — через неделю.",
-"Для разговорной практики я добавил запись с микрофона. Прежде чем отправить реплику репетитору, я вижу, как он распознал речь, и могу поправить текст. Так ошибка распознавания не попадёт в диалог как моя.",
-"В ролике я прохожу письменное упражнение из первого урока.",
+"Сделал для себя приложение для изучения английского. В нём можно разговаривать с AI-репетитором, выполнять упражнения и повторять темы, в которых чаще всего ошибаешься.",
+"В первом уроке нужно вставить пропущенное слово в предложение «My brother ___ a lot of coffee». Если я выбираю drink, репетитор напоминает, что вместо my brother можно сказать he, и предлагает попробовать ещё раз.",
+"Приложение запоминает мои ошибки. Если сегодня я забыл окончание -s, завтра получу ещё одно задание на это правило. Если отвечу правильно два раза подряд, повторю его через три дня.",
+"Я отвечаю в микрофон и перед отправкой вижу свою фразу на экране. Если приложение расслышало что-то не так, я могу исправить текст. Иначе мы с репетитором будем разбирать ошибку, которой я не делал.",
+"В ролике я решаю два задания из первого урока.",
 ["Задание","Подсказка","Повтор","Отрицание","Ответ"],
-["В пропуск нужно поставить drink, drinks или drinking.","Выбираю drink. Подсказка предлагает вспомнить, как меняется глагол после he.","Со второй попытки выбираю drinks. В результате видно, что мне понадобилась подсказка.","Теперь нужно составить отрицание с I. Пробую doesn’t.","Исправляю на don’t. Оба ответа верные, оба с подсказкой."],
-["Вторая попытка","Когда повторять","Разговорная практика"]],
+["Нужно выбрать форму глагола в предложении «My brother ___ a lot of coffee».","Выбираю drink. Вместо готового ответа получаю подсказку про he.","Пробую ещё раз. Теперь верно — My brother drinks.","Во втором задании нужно сказать «Я не смотрю телевизор по утрам». Я выбираю doesn’t.","С I нужно использовать don’t. В обоих заданиях видно, что я ответил с подсказкой."],
+["Подсказки в упражнениях","Что повторить завтра","Разговор с репетитором"]],
 en:["Personal project","AI English tutor",
-"I built this tutor for my own English practice. I can have a conversation out loud and revisit mistakes from earlier lessons.",
-"One of the first exercises asks me to complete “My brother ___ a lot of coffee.” If I pick “drink”, the tutor nudges me to think about the verb form that goes with “he”. I get another try.",
-"I built an error log that schedules practice. If I miss a question, I get another exercise on that rule tomorrow. After two correct answers in a row the gap grows to three days, then to a week after the third.",
-"For speaking practice I added microphone input. I can read and correct the transcript before sending it to the tutor, so I can catch transcription errors before they enter the conversation.",
-"The video shows a written exercise from my first lesson. Hints are in Russian.",
+"I built this app to practise English. I can talk to an AI tutor, do exercises and spend more time on the grammar I keep getting wrong.",
+"One of the first exercises asks me to finish “My brother ___ a lot of coffee.” When I pick “drink,” the tutor reminds me that I could replace “my brother” with “he” and lets me try again.",
+"I added an error log so I don’t have to decide what to review each day. If I forget the final -s today, I get another exercise on that rule tomorrow. After two correct answers in a row, the next one comes three days later.",
+"I speak into the microphone and read the transcript before I send it. If the app misheard a word, I can fix it so the tutor doesn’t correct a mistake I never made.",
+"The video shows two exercises from my first lesson. The hints are in Russian.",
 ["Exercise","Hint","Retry","Negation","Answer"],
-["The choices are “drink”, “drinks” and “drinking”.","I pick “drink”. The hint asks me to think about the subject.","I get “drinks” on my second try. The tutor marks the answer as assisted.","Next I try “doesn’t” with “I”.","I change it to “don’t”. Both answers are correct, and both needed a hint."],
-["A second try","When to practise again","Speaking practice"]]}
+["Which is correct, “My brother drink” or “My brother drinks”?","I pick “drink” and get a hint about “he.”","I try again and get it right with “My brother drinks.”","In the second exercise I pick “doesn’t” to go with “I.”","I change it to “don’t.” Both answers are marked as correct with a hint."],
+["Hints and second tries","What to review tomorrow","Talking to the tutor"]]}
 ]
 
 const email='<a href="mailto:alexmurze@gmail.com">alexmurze@gmail.com</a>'
@@ -140,7 +140,7 @@ function render(){
  document.documentElement.lang=l
  document.title=(item?item[l][1]+' · ':'')+name+' — '+t('AI и автоматизация','AI & automation')
  const heading=item?item[l][1]:name
- const intro=item?item[l][2]:t("Для заказчика я сделал систему аренды складов. Для себя — AI-редактора и репетитора английского.","I built a leasing app for a warehouse operator. The other two projects grew out of my own writing and English practice.")
+ const intro=item?item[l][2]:t("Я разрабатываю веб-приложения. Для складского комплекса сделал систему учёта аренды, а для себя — AI-редактор и репетитора английского.","I build web apps. I built a rental management site for a warehouse operator. I also made an AI editor and an English tutor for my own use.")
  document.querySelector('header').innerHTML=`<svg viewBox="0 0 500 300" preserveAspectRatio="none" aria-hidden="true" fill="none">
 <defs><linearGradient id="ink"><stop stop-color="#102039"/><stop offset=".55" stop-color="#507ee5"/><stop offset="1" stop-color="#bce7ff"/></linearGradient></defs>
 <g stroke="url(#ink)" stroke-width="1.1">
@@ -198,7 +198,7 @@ function render(){
  <h1>${heading}</h1><p>${intro}</p><div class="row">${item?item.stack:email+' '+git}</div></div>`
  document.querySelector('footer').innerHTML=`<div>${email} <a href="Aleksandr-Mirzoyan.html">${t('Интерактивные примеры','Interactive examples · RU')}</a> ${git}</div>`
  if(!item){
- main.innerHTML=data.map((x,i)=>`<article><div><small>0${i+1} &nbsp; / &nbsp; ${x[l][0]}</small><h2>${x[l][1]}</h2><p>${x[l][2]}</p><div class="stack">${x.stack}</div><a class="link" href="${link(x)}">${t('Разбор и видео','Case study & video')} · 0:20 →</a></div><a class="cover ${x.key}" href="${link(x)}"><img src="${x.key}.png" alt="${x[l][1]}"></a></article>`).join('')
+ main.innerHTML=data.map((x,i)=>`<article><div><small>0${i+1} &nbsp; / &nbsp; ${x[l][0]}</small><h2>${x[l][1]}</h2><p>${x[l][2]}</p><div class="stack">${x.stack}</div><a class="link" href="${link(x)}">${t('О проекте и видео','Case study & video')} · 0:20 →</a></div><a class="cover ${x.key}" href="${link(x)}"><img src="${x.key}.png" alt="${x[l][1]}"></a></article>`).join('')
  }else{
  const a=item[l], next=data[(data.indexOf(item)+1)%data.length]
  main.innerHTML=`<div class="story"><figure><video controls playsinline preload="metadata" poster="${id}.png" src="${id}.mp4" aria-label="${heading}"></video><figcaption>${a[6]}</figcaption>
